@@ -376,19 +376,23 @@ export default function PortfolioPage() {
                 {/* P1 */}
                 <TiltCard className="project-card border-white/10">
                    <div className="project-header">
-                      <h3 className="project-title text-xl">ShieldVision</h3>
-                      <div className="project-links">
-                        <a href="https://github.com/Pratham-U-dev" target="_blank" rel="noreferrer" aria-label="GitHub Repository"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+                      <div className="flex flex-col min-w-0">
+                         <h3 className="project-title text-xl font-bold truncate">AcademiQ</h3>
+                         <span className="text-[10px] text-blue-400 font-mono tracking-wider mt-0.5 block truncate">Academic Intelligence System</span>
+                      </div>
+                      <div className="project-links flex-shrink-0">
+                        <a href="https://github.com/23e46pratham-lab/PBL_frontend" target="_blank" rel="noreferrer" aria-label="AcademiQ Repository"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
                       </div>
                    </div>
                    <div className="project-tech">
-                      {['Next.js', 'MongoDB', 'Clerk', 'Python'].map(t=><span key={t} className="tech-tag">{t}</span>)}
+                      {['React', 'TypeScript', 'Supabase', 'Gemini Vision API'].map(t=><span key={t} className="tech-tag">{t}</span>)}
                    </div>
                    <div className="project-content-reveal">
-                      <p className="project-desc">AI-powered debit card fraud detection interface built for FinTech applications, designed to seamlessly identify anomalous transaction patterns.</p>
+                      <p className="project-desc">AI system that turns scanned question papers into structured, searchable data — extracting content with Gemini Vision, classifying questions by Bloom&apos;s Taxonomy, and generating balanced exam papers in under 60 seconds.</p>
                       <ul className="project-bullets">
-                        <li>Secured <strong className="text-white">Top 30 state-wide rank</strong> in the HACKTRIX hackathon.</li>
-                        <li>Engineered secure authentication workflows with Clerk & MongoDB.</li>
+                        <li><strong className="text-white">🥉 3rd Place</strong> — CLPBL Project Showcase, St. Joseph Engineering College.</li>
+                        <li>Built module-wise heatmaps and Bloom&apos;s Taxonomy analytics dashboards.</li>
+                        <li>AI paper generator respects marks distribution and module coverage.</li>
                       </ul>
                    </div>
                 </TiltCard>
@@ -396,19 +400,24 @@ export default function PortfolioPage() {
                 {/* P2 */}
                 <TiltCard className="project-card border-white/10" style={{ transitionDelay: '0.1s' }}>
                    <div className="project-header">
-                      <h3 className="project-title text-xl">Aetherion</h3>
-                      <div className="project-links">
-                        <a href="https://github.com/Pratham-U-dev" target="_blank" rel="noreferrer" aria-label="GitHub Repository"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+                      <div className="flex flex-col min-w-0">
+                         <h3 className="project-title text-xl font-bold truncate">ShieldVision</h3>
+                         <span className="text-[10px] text-blue-400 font-mono tracking-wider mt-0.5 block truncate">AI Fraud Detection</span>
+                      </div>
+                      <div className="project-links flex-shrink-0">
+                        <a href="https://github.com/23e46pratham-lab/ShieldVision_Working" target="_blank" rel="noreferrer" aria-label="ShieldVision Frontend Repository"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+                        <a href="https://github.com/23e46pratham-lab/backend" target="_blank" rel="noreferrer" aria-label="ShieldVision Backend API Repository"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
                       </div>
                    </div>
                    <div className="project-tech">
-                      {['React.js', 'Supabase', 'Solidity', 'Aptos'].map(t=><span key={t} className="tech-tag">{t}</span>)}
+                      {['Node.js', 'TypeScript', 'IBM Watson ML', 'Recharts'].map(t=><span key={t} className="tech-tag">{t}</span>)}
                    </div>
                    <div className="project-content-reveal">
-                      <p className="project-desc">A robust blockchain-based certificate verification platform preventing academic credential forgery using decentralized ledgers.</p>
+                      <p className="project-desc">Real-time fraud detection system that classifies debit card transactions as fraudulent or legitimate using a Snap Random Forest Classifier hosted on IBM Cloud, with a live analytics dashboard and CSV batch detection.</p>
                       <ul className="project-bullets">
-                        <li>Deployed smart contracts on the Aptos network.</li>
-                        <li>Integrated Supabase PostgreSQL for high-speed metadata querying.</li>
+                        <li>End-to-end pipeline from transaction input to IBM Watson ML prediction.</li>
+                        <li>Live dashboard with fraud/legitimate ratio, alerts panel, and history logs.</li>
+                        <li>Fully connected to a live Node.js backend — no mock data.</li>
                       </ul>
                    </div>
                 </TiltCard>
@@ -416,19 +425,24 @@ export default function PortfolioPage() {
                 {/* P3 */}
                 <TiltCard className="project-card border-white/10" style={{ transitionDelay: '0.2s' }}>
                    <div className="project-header">
-                      <h3 className="project-title text-xl">Tech Pack</h3>
-                      <div className="project-links">
-                        <a href="https://github.com/Pratham-U-dev" target="_blank" rel="noreferrer" aria-label="GitHub Repository"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+                      <div className="flex flex-col min-w-0">
+                         <h3 className="project-title text-xl font-bold truncate">Swachhathon 5K</h3>
+                         <span className="text-[10px] text-blue-400 font-mono tracking-wider mt-0.5 block truncate">Mettinahole Event Site</span>
+                      </div>
+                      <div className="project-links flex-shrink-0">
+                        <a href="https://github.com/Pratham-U-dev/teammettinahole" target="_blank" rel="noreferrer" aria-label="Swachhathon 5K Repository"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+                        <a href="https://teammettinahole.pages.dev/" target="_blank" rel="noreferrer" aria-label="Swachhathon 5K Live Website"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
                       </div>
                    </div>
                    <div className="project-tech">
-                      {['Node.js', 'EJS', 'Gemini API', 'PostgreSQL'].map(t=><span key={t} className="tech-tag">{t}</span>)}
+                      {['HTML', 'CSS', 'JavaScript', 'Cloudflare'].map(t=><span key={t} className="tech-tag">{t}</span>)}
                    </div>
                    <div className="project-content-reveal">
-                      <p className="project-desc">An AI-assisted documentation tool that automates the generation of complex product specs and technical manuals.</p>
+                      <p className="project-desc">Mobile-first event website for a community 5K run, village clean-up drive, and treasure hunt — serving as the single source of truth for event details, rules, and Google Form registration.</p>
                       <ul className="project-bullets">
-                        <li>Automated documentation workflows using the Gemini API.</li>
-                        <li>Built a scalable Node.js backend to handle heavy text-processing loads.</li>
+                        <li>First project used by real people for a real event, not just a demo.</li>
+                        <li>Designed for a non-technical, village-based audience.</li>
+                        <li>Deployed on Cloudflare Pages for fast, free global delivery.</li>
                       </ul>
                    </div>
                 </TiltCard>
