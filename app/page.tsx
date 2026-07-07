@@ -457,7 +457,7 @@ export default function PortfolioPage() {
                    <div className="timeline-org text-blue-400">St. Joseph Engineering College, Mangaluru</div>
                    <div className="timeline-date font-mono">2023 – 2027</div>
                    <p className="timeline-desc mt-2">
-                     <strong className="text-zinc-300">CGPA: 9.28 / 10.0</strong><br/>
+                     <strong className="text-zinc-300">CGPA: 9.34 / 10.0</strong><br/>
                      Relevant Coursework: Machine Learning, Database Management Systems (DBMS), Operating Systems (OS), Deep Learning.
                    </p>
                 </TiltCard>
