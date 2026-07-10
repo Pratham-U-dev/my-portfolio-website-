@@ -229,7 +229,7 @@ export default function PortfolioPage() {
                   Frontend Frameworks
                 </h3>
                 <div className="flex gap-2 flex-wrap">
-                  {['React', 'Tailwind CSS', 'Material-UI', 'Vite', 'Expo'].map(s => <span key={s} className="skill-badge">{s}</span>)}
+                  {['React', 'Tailwind CSS', 'Vite', 'Expo'].map(s => <span key={s} className="skill-badge">{s}</span>)}
                 </div>
               </TiltCard>
 
@@ -240,7 +240,7 @@ export default function PortfolioPage() {
                   Backend Frameworks
                 </h3>
                 <div className="flex gap-2 flex-wrap">
-                  {['Node.js', 'Express.js', 'FastAPI', 'Flask'].map(s => <span key={s} className="skill-badge">{s}</span>)}
+                  {['Node.js', 'Express.js', 'FastAPI'].map(s => <span key={s} className="skill-badge">{s}</span>)}
                 </div>
               </TiltCard>
 
