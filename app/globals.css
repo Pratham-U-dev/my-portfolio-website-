@@ -363,7 +363,7 @@ header.scrolled {
 .project-card {
   background-color: var(--bg-card); backdrop-filter: blur(16px); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 32px;
-  display: flex; flex-direction: column; height: 100%;
+  display: flex; flex-direction: column; height: 480px;
   
   width: min(200px, 56vw);
   min-width: min(200px, 56vw);

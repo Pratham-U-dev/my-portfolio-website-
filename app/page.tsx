@@ -19,6 +19,33 @@ export default function PortfolioPage() {
   const [contactSubmitted, setContactSubmitted] = useState(false);
   const [state, handleSubmit] = useForm('xeewpnyv');
 
+  const projectsGridRef = useRef<HTMLDivElement>(null);
+
+  const scrollGrid = (direction: 'left' | 'right') => {
+    if (projectsGridRef.current) {
+      const scrollAmount = direction === 'left' ? -380 : 380;
+      projectsGridRef.current.scrollBy({
+        left: scrollAmount,
+        behavior: 'smooth'
+      });
+    }
+  };
+
+  useEffect(() => {
+    const grid = projectsGridRef.current;
+    if (!grid) return;
+
+    const onWheel = (e: WheelEvent) => {
+      if (e.deltaY !== 0) {
+        e.preventDefault();
+        grid.scrollLeft += e.deltaY;
+      }
+    };
+
+    grid.addEventListener('wheel', onWheel, { passive: false });
+    return () => grid.removeEventListener('wheel', onWheel);
+  }, []);
+
   useEffect(() => {
     if (state.succeeded) {
       setContactSubmitted(true);
@@ -363,21 +390,64 @@ export default function PortfolioPage() {
         <section id="projects" className="section-pad relative z-10 overflow-hidden">
           <div className="section-watermark" aria-hidden="true">03</div>
           <div className="container-custom relative z-10 md:px-0">
-             <div className="section-header fade-in-up mb-16 md:px-6">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="h-px bg-zinc-800 w-8" />
-                  <span className="text-xs font-bold tracking-[0.3em] text-zinc-400 uppercase">PROJECTS</span>
+             <div className="section-header fade-in-up mb-16 md:px-6 flex flex-col md:flex-row md:items-end md:justify-between">
+                <div className="flex-1">
+                   <div className="flex items-center gap-4 mb-4">
+                     <div className="h-px bg-zinc-800 w-8" />
+                     <span className="text-xs font-bold tracking-[0.3em] text-zinc-400 uppercase">PROJECTS</span>
+                   </div>
+                   <h2 className="section-title text-4xl tracking-tighter font-bold text-white mb-4">Featured Projects</h2>
+                   <p className="section-subtitle text-zinc-400">Use mouse wheel, swipe, or click navigation buttons to explore</p>
                 </div>
-                <h2 className="section-title text-4xl tracking-tighter font-bold text-white mb-4">Featured Projects</h2>
-                <p className="section-subtitle text-zinc-400">Scroll sideways to view</p>
+                {/* Visual scroll button navigation */}
+                <div className="flex gap-3 mt-6 md:mt-0 select-none">
+                  <button 
+                    onClick={() => scrollGrid('left')} 
+                    className="w-10 h-10 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-zinc-400 hover:text-white hover:border-blue-400/30 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                    aria-label="Scroll left"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  </button>
+                  <button 
+                    onClick={() => scrollGrid('right')} 
+                    className="w-10 h-10 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-zinc-400 hover:text-white hover:border-blue-400/30 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                    aria-label="Scroll right"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                  </button>
+                </div>
              </div>
 
-             <div className="projects-grid md:px-6">
+             <div ref={projectsGridRef} className="projects-grid md:px-6">
                 {/* P1 */}
-                <TiltCard className="project-card border-white/10">
+                <TiltCard className="project-card border-white/10" style={{ transitionDelay: '0s' }}>
                    <div className="project-header">
                       <div className="flex flex-col min-w-0">
-                         <h3 className="project-title text-xl font-bold truncate">AcademiQ</h3>
+                         <h3 className="project-title text-xl font-bold truncate">AutoVue</h3>
+                         <span className="text-[10px] text-blue-400 font-mono tracking-wider mt-0.5 block truncate">Real-Time Vehicle Telemetry Dashboard</span>
+                      </div>
+                      <div className="project-links flex-shrink-0">
+                        <a href="https://github.com/Pratham-U-dev/AutoVue" target="_blank" rel="noreferrer" aria-label="AutoVue Frontend Repository"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+                      </div>
+                   </div>
+                   <div className="project-tech">
+                      {['React', 'TypeScript', 'Express', 'WebSockets'].map(t=><span key={t} className="tech-tag">{t}</span>)}
+                   </div>
+                   <div className="project-content-reveal">
+                      <p className="project-desc">AutoVue is a real-time vehicle telemetry dashboard that visualizes live OBD-II sensor data, connects to a Python ML backend through an Express proxy, and provides predictive maintenance insights along with driver behavior monitoring.</p>
+                      <ul className="project-bullets">
+                        <li>Built a real-time dashboard that streams live vehicle telemetry using REST APIs and WebSockets.</li>
+                        <li>Designed a decoupled architecture with React frontend, Express proxy, and Python ML backend for scalable deployment.</li>
+                        <li>Supports dataset playback controls, live sensor visualization, vehicle health monitoring, and driver behavior analysis.</li>
+                      </ul>
+                   </div>
+                </TiltCard>
+
+                {/* P2 */}
+                <TiltCard className="project-card border-white/10" style={{ transitionDelay: '0.1s' }}>
+                   <div className="project-header">
+                      <div className="flex flex-col min-w-0">
+                         <h3 className="project-title text-xl font-bold truncate">Question Paper Analyzer</h3>
                          <span className="text-[10px] text-blue-400 font-mono tracking-wider mt-0.5 block truncate">Academic Intelligence System</span>
                       </div>
                       <div className="project-links flex-shrink-0">
@@ -397,8 +467,8 @@ export default function PortfolioPage() {
                    </div>
                 </TiltCard>
 
-                {/* P2 */}
-                <TiltCard className="project-card border-white/10" style={{ transitionDelay: '0.1s' }}>
+                {/* P3 */}
+                <TiltCard className="project-card border-white/10" style={{ transitionDelay: '0.2s' }}>
                    <div className="project-header">
                       <div className="flex flex-col min-w-0">
                          <h3 className="project-title text-xl font-bold truncate">ShieldVision</h3>
@@ -406,7 +476,6 @@ export default function PortfolioPage() {
                       </div>
                       <div className="project-links flex-shrink-0">
                         <a href="https://github.com/23e46pratham-lab/ShieldVision_Working" target="_blank" rel="noreferrer" aria-label="ShieldVision Frontend Repository"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
-                        <a href="https://github.com/23e46pratham-lab/backend" target="_blank" rel="noreferrer" aria-label="ShieldVision Backend API Repository"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
                       </div>
                    </div>
                    <div className="project-tech">
@@ -422,8 +491,8 @@ export default function PortfolioPage() {
                    </div>
                 </TiltCard>
 
-                {/* P3 */}
-                <TiltCard className="project-card border-white/10" style={{ transitionDelay: '0.2s' }}>
+                {/* P4 */}
+                <TiltCard className="project-card border-white/10" style={{ transitionDelay: '0.3s' }}>
                    <div className="project-header">
                       <div className="flex flex-col min-w-0">
                          <h3 className="project-title text-xl font-bold truncate">Swachhathon 5K</h3>
@@ -446,6 +515,9 @@ export default function PortfolioPage() {
                       </ul>
                    </div>
                 </TiltCard>
+
+                {/* Empty spacer to give the last card plenty of room to expand on hover */}
+                <div className="w-[300px] min-w-[300px] h-1 shrink-0 pointer-events-none" aria-hidden="true" />
              </div>
           </div>
         </section>
