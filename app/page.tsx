@@ -48,6 +48,7 @@ export default function PortfolioPage() {
 
   useEffect(() => {
     if (state.succeeded) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setContactSubmitted(true);
       const timer = setTimeout(() => setContactSubmitted(false), 3000);
       return () => clearTimeout(timer);
@@ -245,18 +246,7 @@ export default function PortfolioPage() {
                   Languages
                 </h3>
                 <div className="flex gap-2 flex-wrap">
-                  {['Java', 'Python', 'C/C++', 'C#', 'JavaScript', 'TypeScript', 'HTML5/CSS3', 'SQL', 'R'].map(s => <span key={s} className="skill-badge">{s}</span>)}
-                </div>
-              </TiltCard>
-
-              {/* Category 2 */}
-              <TiltCard className="skill-category fade-in-up group rounded-xl p-8 border border-white/10 bg-white/5 backdrop-blur-xl" style={{ transitionDelay: '0.1s' }}>
-                <h3 className="text-lg font-semibold text-white mb-6 flex items-center gap-3 transition-colors group-hover:text-blue-400">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
-                  Frontend Frameworks
-                </h3>
-                <div className="flex gap-2 flex-wrap">
-                  {['React', 'Tailwind CSS', 'Vite', 'Expo'].map(s => <span key={s} className="skill-badge">{s}</span>)}
+                  {['Java', 'Python', 'HTML5/CSS3'].map(s => <span key={s} className="skill-badge">{s}</span>)}
                 </div>
               </TiltCard>
 
@@ -278,7 +268,7 @@ export default function PortfolioPage() {
                   Databases & Cloud
                 </h3>
                 <div className="flex gap-2 flex-wrap">
-                  {['PostgreSQL', 'MySQL', 'MongoDB', 'Supabase', 'Firebase', 'Google Cloud', 'Netlify', 'Vercel', 'Render'].map(s => <span key={s} className="skill-badge">{s}</span>)}
+                  {['Supabase', 'Firebase', 'Netlify', 'Vercel', 'Render'].map(s => <span key={s} className="skill-badge">{s}</span>)}
                 </div>
               </TiltCard>
 
@@ -419,8 +409,56 @@ export default function PortfolioPage() {
              </div>
 
              <div ref={projectsGridRef} className="projects-grid md:px-6">
-                {/* P1 */}
+                {/* P1: Sneha Bazar Supermarket */}
                 <TiltCard className="project-card border-white/10" style={{ transitionDelay: '0s' }}>
+                   <div className="project-header">
+                      <div className="flex flex-col min-w-0">
+                         <h3 className="project-title text-xl font-bold truncate">Sneha Bazar Supermarket</h3>
+                         <span className="text-[10px] text-emerald-400 font-mono tracking-wider mt-0.5 block truncate">Paid Commercial Project • Group Project</span>
+                      </div>
+                      <div className="project-links flex-shrink-0">
+                         <span className="text-xs text-zinc-400 italic px-2 py-1 bg-white/5 rounded border border-white/10">Private Repo</span>
+                      </div>
+                   </div>
+                   <div className="project-tech">
+                      {['Next.js', 'TypeScript', 'Tailwind CSS', 'Prisma', 'Python'].map(t=><span key={t} className="tech-tag">{t}</span>)}
+                   </div>
+                   <div className="project-content-reveal">
+                      <p className="project-desc">Enterprise-grade express supermarket web application featuring an instant Reserve & Collect customer portal, co-occurrence cross-sell recommendations, gamified staff fulfillment Kanban board, and a cloaked TOTP 2FA-secured Owner Vault with OCR automated invoice ingestion.</p>
+                      <ul className="project-bullets">
+                        <li><strong className="text-white">💰 Paid Commercial Project</strong> — Delivered and deployed as a group project for a real supermarket business.</li>
+                        <li>Built instant Reserve & Collect customer portal with cross-sell co-occurrence recommendations.</li>
+                        <li>Engineered gamified staff Kanban board and secure Owner Vault with PaddleOCR invoice ingestion.</li>
+                      </ul>
+                   </div>
+                </TiltCard>
+
+                {/* P2: FormFit */}
+                <TiltCard className="project-card border-white/10" style={{ transitionDelay: '0.1s' }}>
+                   <div className="project-header">
+                      <div className="flex flex-col min-w-0">
+                         <h3 className="project-title text-xl font-bold truncate">FormFit</h3>
+                         <span className="text-[10px] text-blue-400 font-mono tracking-wider mt-0.5 block truncate">AI Real-Time Exercise Coach & Fitness Companion</span>
+                      </div>
+                      <div className="project-links flex-shrink-0">
+                        <a href="https://github.com/Pratham-U-dev/FormFit" target="_blank" rel="noreferrer" aria-label="FormFit Repository"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+                      </div>
+                   </div>
+                   <div className="project-tech">
+                      {['Kotlin', 'Jetpack Compose', 'ML Kit BlazePose', 'Gemini Vision AI', 'Firebase'].map(t=><span key={t} className="tech-tag">{t}</span>)}
+                   </div>
+                   <div className="project-content-reveal">
+                      <p className="project-desc">AI-powered Android exercise analysis system that turns your phone into a professional coach — using BlazePose on-device tracking for live form scoring, velocity-based training, Gemini AI meal macro scanning, and Firebase global leaderboards.</p>
+                      <ul className="project-bullets">
+                        <li><strong className="text-white">🥈 2nd Place</strong> — PBL Competition Showcase.</li>
+                        <li>Real-time 33-landmark body tracking at 30 FPS with biomechanics kinematics engines.</li>
+                        <li>Gamified XP progression, streak tracking, and Gemini Vision nutrition logging.</li>
+                      </ul>
+                   </div>
+                </TiltCard>
+
+                {/* P3 */}
+                <TiltCard className="project-card border-white/10" style={{ transitionDelay: '0.2s' }}>
                    <div className="project-header">
                       <div className="flex flex-col min-w-0">
                          <h3 className="project-title text-xl font-bold truncate">AutoVue</h3>
@@ -443,8 +481,8 @@ export default function PortfolioPage() {
                    </div>
                 </TiltCard>
 
-                {/* P2 */}
-                <TiltCard className="project-card border-white/10" style={{ transitionDelay: '0.1s' }}>
+                {/* P4 */}
+                <TiltCard className="project-card border-white/10" style={{ transitionDelay: '0.3s' }}>
                    <div className="project-header">
                       <div className="flex flex-col min-w-0">
                          <h3 className="project-title text-xl font-bold truncate">Question Paper Analyzer</h3>
@@ -467,8 +505,8 @@ export default function PortfolioPage() {
                    </div>
                 </TiltCard>
 
-                {/* P3 */}
-                <TiltCard className="project-card border-white/10" style={{ transitionDelay: '0.2s' }}>
+                {/* P5 */}
+                <TiltCard className="project-card border-white/10" style={{ transitionDelay: '0.4s' }}>
                    <div className="project-header">
                       <div className="flex flex-col min-w-0">
                          <h3 className="project-title text-xl font-bold truncate">ShieldVision</h3>
@@ -491,8 +529,8 @@ export default function PortfolioPage() {
                    </div>
                 </TiltCard>
 
-                {/* P4 */}
-                <TiltCard className="project-card border-white/10" style={{ transitionDelay: '0.3s' }}>
+                {/* P6 */}
+                <TiltCard className="project-card border-white/10" style={{ transitionDelay: '0.5s' }}>
                    <div className="project-header">
                       <div className="flex flex-col min-w-0">
                          <h3 className="project-title text-xl font-bold truncate">Swachhathon 5K</h3>
